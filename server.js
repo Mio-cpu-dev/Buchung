@@ -11,6 +11,9 @@ const { db, stmt } = require('./database');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust proxy (required for secure cookies behind Railway/reverse proxy)
+app.set('trust proxy', 1);
+
 // --- Security middleware ---
 const isProduction = process.env.NODE_ENV === 'production';
 app.use(helmet({
