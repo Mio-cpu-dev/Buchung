@@ -1,0 +1,8 @@
+node_modules/
+buchung.db
+buchung.db-shm
+buchung.db-wal
+sessions.db
+.env
+password.txt
+.DS_Store

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buchung - Terminverwaltung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen" style="display:none;">
+    <div class="login-card">
+      <h2>Buchung</h2>
+      <p class="login-subtitle">Terminverwaltung</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Passwort</label>
+          <input type="password" id="login-password" required autofocus>
+        </div>
+        <div id="login-error" class="form-error"></div>
+        <button type="submit" class="primary-btn" style="width:100%;">Anmelden</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP CONTENT (hidden until authenticated) -->
+  <div id="app-content" style="display:none;">
+    <header>
+      <nav>
+        <button class="nav-btn active" data-view="day">Tagesansicht</button>
+        <button class="nav-btn" data-view="customers">Kunden</button>
+        <button class="nav-btn" data-view="services">Leistungen</button>
+      </nav>
+      <button id="logout-btn" class="logout-btn" title="Abmelden">Abmelden</button>
+    </header>
+
+    <main>
+      <!-- DAY VIEW -->
+      <section id="view-day" class="view active">
+        <div class="day-top-bar">
+          <div class="view-mode-bar">
+            <button class="view-mode-btn active" data-mode="day">Tag</button>
+            <button class="view-mode-btn" data-mode="week">Woche</button>
+            <button class="view-mode-btn" data-mode="month">Monat</button>
+            <button class="view-mode-btn" data-mode="year">Jahr</button>
+          </div>
+          <button id="new-appointment-btn" class="primary-btn">+ Neuer Termin</button>
+        </div>
+        <div class="day-header">
+          <button id="prev-day" class="icon-btn">&larr;</button>
+          <h2 id="current-date-label"></h2>
+          <button id="next-day" class="icon-btn">&rarr;</button>
+          <button id="today-btn" class="small-btn">Heute</button>
+          <input type="date" id="date-picker" class="date-input">
+        </div>
+        <div id="day-timeline"></div>
+        <div id="week-view" style="display:none;"></div>
+        <div id="month-view" style="display:none;"></div>
+        <div id="year-view" style="display:none;"></div>
+      </section>
+
+      <!-- CUSTOMERS VIEW -->
+      <section id="view-customers" class="view">
+        <div class="section-header">
+          <h2>Kunden</h2>
+          <button id="new-customer-btn" class="primary-btn">+ Neuer Kunde</button>
+        </div>
+        <input type="text" id="customer-search" placeholder="Kunde suchen..." class="search-input">
+        <div id="customer-list"></div>
+      </section>
+
+      <!-- SERVICES VIEW -->
+      <section id="view-services" class="view">
+        <div class="section-header">
+          <h2>Leistungen</h2>
+          <button id="new-service-btn" class="primary-btn">+ Neue Leistung</button>
+        </div>
+        <div id="service-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- APPOINTMENT MODAL -->
+  <div id="appointment-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="appointment-modal-title">Neuer Termin</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="appointment-form">
+        <input type="hidden" id="apt-id">
+        <div class="form-group">
+          <label>Kunde *</label>
+          <div class="customer-select-wrapper">
+            <input type="text" id="apt-customer-search" placeholder="Kunde suchen..." autocomplete="off">
+            <div id="apt-customer-dropdown" class="dropdown"></div>
+            <input type="hidden" id="apt-customer-id">
+            <button type="button" id="apt-new-customer" class="small-btn">Neuer Kunde</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Datum *</label>
+            <input type="date" id="apt-date" required>
+          </div>
+          <div class="form-group">
+            <label>Von *</label>
+            <input type="time" id="apt-start" required>
+          </div>
+          <div class="form-group">
+            <label>Bis *</label>
+            <input type="time" id="apt-end" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Leistung</label>
+          <select id="apt-service">
+            <option value="">-- Auswählen --</option>
+          </select>
+        </div>
+        <div id="apt-templates-section" class="templates-section" style="display:none;">
+          <label class="templates-label">Vorlagen für diesen Kunden</label>
+          <div id="apt-templates-list" class="templates-list"></div>
+          <button type="button" id="apt-save-as-template" class="small-btn">Aktuelle Notiz als Vorlage speichern</button>
+        </div>
+        <div class="form-group">
+          <label>Notizen zum Termin</label>
+          <textarea id="apt-notes" rows="4" placeholder="z.B. Haarfarbe, besondere Wünsche, Allergien..."></textarea>
+        </div>
+        <div id="apt-customer-info" class="customer-info-box" style="display:none;">
+          <h4>Kundennotizen</h4>
+          <p id="apt-customer-notes-display"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Speichern</button>
+          <button type="button" id="apt-delete-btn" class="danger-btn" style="display:none;">Löschen</button>
+          <button type="button" class="cancel-btn">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMER MODAL -->
+  <div id="customer-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="customer-modal-title">Neuer Kunde</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="customer-form">
+        <input type="hidden" id="cust-id">
+        <div class="form-group">
+          <label>Name *</label>
+          <input type="text" id="cust-name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefon</label>
+            <input type="tel" id="cust-phone">
+          </div>
+          <div class="form-group">
+            <label>E-Mail</label>
+            <input type="email" id="cust-email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Allgemeine Kundennotizen</label>
+          <textarea id="cust-notes" rows="4" placeholder="z.B. bevorzugte Haarfarbe, Allergien, Stammkundin seit..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Speichern</button>
+          <button type="button" id="cust-delete-btn" class="danger-btn" style="display:none;">Löschen</button>
+          <button type="button" class="cancel-btn">Abbrechen</button>
+        </div>
+      </form>
+      <div id="customer-history" style="display:none;">
+        <h4>Terminhistorie</h4>
+        <div id="customer-history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE MODAL -->
+  <div id="service-modal" class="modal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3 id="service-modal-title">Neue Leistung</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="service-form">
+        <input type="hidden" id="svc-id">
+        <div class="form-group">
+          <label>Name *</label>
+          <input type="text" id="svc-name" required>
+        </div>
+        <div class="form-group">
+          <label>Dauer (Min.)</label>
+          <input type="number" id="svc-duration" value="30" min="5" step="5">
+        </div>
+        <input type="hidden" id="svc-price" value="0">
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Speichern</button>
+          <button type="button" id="svc-delete-btn" class="danger-btn" style="display:none;">Löschen</button>
+          <button type="button" class="cancel-btn">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMER DETAIL MODAL -->
+  <div id="customer-detail-modal" class="modal">
+    <div class="modal-content modal-wide">
+      <div class="modal-header">
+        <h3 id="customer-detail-title">Kundendetails</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div id="customer-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- TEMPLATE MODAL -->
+  <div id="template-modal" class="modal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3 id="template-modal-title">Vorlage speichern</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="template-form">
+        <input type="hidden" id="tpl-id">
+        <input type="hidden" id="tpl-customer-id">
+        <div class="form-group">
+          <label>Vorlagenname *</label>
+          <input type="text" id="tpl-title" required placeholder="z.B. Standard Färbung, Ansatz blond...">
+        </div>
+        <div class="form-group">
+          <label>Leistung</label>
+          <select id="tpl-service">
+            <option value="">-- Auswählen --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Dauer (Min.)</label>
+          <input type="number" id="tpl-duration" value="0" min="0" step="5">
+        </div>
+        <div class="form-group">
+          <label>Notizen</label>
+          <textarea id="tpl-notes" rows="4" placeholder="Alle Details die immer gleich sind..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Speichern</button>
+          <button type="button" id="tpl-delete-btn" class="danger-btn" style="display:none;">Löschen</button>
+          <button type="button" class="cancel-btn">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="change-password-modal" class="modal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>Passwort ändern</h3>
+      </div>
+      <form id="change-password-form">
+        <p style="padding:0 1.5rem;font-size:0.9rem;color:var(--text-light);margin-top:1rem;">
+          Bitte ändern Sie das Standard-Passwort.
+        </p>
+        <div class="form-group" style="padding:0 1.5rem;">
+          <label>Neues Passwort</label>
+          <input type="password" id="new-password" required minlength="4">
+        </div>
+        <div class="form-group" style="padding:0 1.5rem;">
+          <label>Passwort bestätigen</label>
+          <input type="password" id="confirm-password" required minlength="4">
+        </div>
+        <div id="change-password-error" class="form-error" style="padding:0 1.5rem;"></div>
+        <div class="form-actions" style="padding:0 1.5rem 1.5rem;">
+          <button type="submit" class="primary-btn">Passwort speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

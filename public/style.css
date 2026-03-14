@@ -1,0 +1,1109 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2c3e50;
+  --accent: #e67e22;
+  --accent-light: #f39c12;
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --text: #2c3e50;
+  --text-light: #7f8c8d;
+  --border: #dcdde1;
+  --danger: #e74c3c;
+  --success: #27ae60;
+  --note-bg: #fef9e7;
+  --note-border: #f9e79f;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+/* Login screen */
+.login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.login-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.login-subtitle {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-card .form-group {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin-bottom: 0.5rem;
+}
+
+/* Logout button */
+.logout-btn {
+  position: absolute;
+  right: 1rem;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  color: white;
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.1);
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: white;
+  color: var(--text);
+  border: none;
+  padding: 0.5rem 0;
+  width: 130px;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-btn:hover {
+  background: #e0e0e0;
+}
+
+.nav-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* View mode bar */
+.day-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.day-top-bar .primary-btn {
+  position: absolute;
+  right: 0;
+}
+
+.view-mode-bar {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.view-mode-btn {
+  background: var(--card);
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+  min-width: 5rem;
+  text-align: center;
+}
+
+.view-mode-btn:last-child {
+  border-right: none;
+}
+
+.view-mode-btn:hover {
+  background: var(--bg);
+}
+
+.view-mode-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* Day View */
+.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.day-header h2 {
+  font-size: 1.3rem;
+  min-width: 220px;
+  text-align: center;
+}
+
+.icon-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.icon-btn:hover { background: var(--bg); }
+
+.small-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.small-btn:hover { background: var(--bg); }
+
+.date-input {
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.day-actions {
+  margin-bottom: 1rem;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.primary-btn:hover { background: var(--accent-light); }
+
+.danger-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+
+.danger-btn:hover { opacity: 0.85; }
+
+.cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* Timeline */
+#day-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.time-slot {
+  display: flex;
+  min-height: 50px;
+  border-bottom: 1px solid var(--border);
+}
+
+.time-slot.clickable-slot {
+  cursor: pointer;
+}
+
+.time-slot.clickable-slot:hover {
+  background: rgba(230, 126, 34, 0.05);
+}
+
+.time-label {
+  width: 70px;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 500;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 1rem;
+}
+
+.time-slot-content {
+  flex: 1;
+  padding: 0.25rem 0;
+  min-height: 50px;
+}
+
+.appointment-card {
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s;
+}
+
+.appointment-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.appointment-card .apt-time {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+
+.appointment-card .apt-customer {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.25rem 0;
+}
+
+.appointment-card .apt-service {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.appointment-card .apt-notes {
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.75rem;
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-border);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.appointment-card .apt-customer-notes {
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.75rem;
+  background: #eaf2f8;
+  border-left: 3px solid #85c1e9;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  line-height: 1.4;
+  color: var(--text-light);
+}
+
+.apt-notes-label, .apt-customer-notes-label {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+  display: block;
+}
+
+.apt-notes-label { color: #b7950b; }
+.apt-customer-notes-label { color: #2980b9; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+/* Section header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+/* Customer & Service lists */
+.list-card {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: box-shadow 0.2s;
+}
+
+.list-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.list-card .card-main {
+  flex: 1;
+}
+
+.list-card .card-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.list-card .card-sub {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.list-card .card-notes-preview {
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 500px;
+}
+
+.list-card .card-action {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 5vh;
+  overflow-y: auto;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--card);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  margin-bottom: 2rem;
+}
+
+.modal-content.modal-small {
+  max-width: 400px;
+}
+
+.modal-content.modal-wide {
+  max-width: 700px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+  font-size: 1.15rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-light);
+  line-height: 1;
+}
+
+form {
+  padding: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Customer select dropdown */
+.customer-select-wrapper {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.customer-select-wrapper input[type="text"] {
+  flex: 1;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 60px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 200;
+  display: none;
+}
+
+.dropdown.open { display: block; }
+
+.dropdown-item {
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover { background: var(--bg); }
+
+.dropdown-item .dropdown-sub {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* Customer info box in appointment form */
+.customer-info-box {
+  background: #eaf2f8;
+  border: 1px solid #85c1e9;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.customer-info-box h4 {
+  font-size: 0.85rem;
+  color: #2980b9;
+  margin-bottom: 0.3rem;
+}
+
+.customer-info-box p {
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+/* Customer detail modal */
+#customer-detail-body {
+  padding: 1.5rem;
+}
+
+.detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.detail-section h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+
+.detail-notes {
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-border);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  font-size: 0.95rem;
+}
+
+.detail-info-grid dt {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.history-item {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.history-item .history-date {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.history-item .history-service {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.history-item .history-notes {
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Templates */
+.templates-section {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: #f0e6f6;
+  border: 1px solid #d5b8e8;
+  border-radius: 8px;
+}
+
+.templates-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #7d3c98;
+  margin-bottom: 0.5rem;
+}
+
+.templates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.template-btn {
+  background: white;
+  border: 1px solid #d5b8e8;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.template-btn:hover {
+  background: #e8d5f5;
+  border-color: #7d3c98;
+}
+
+.template-btn .tpl-apply {
+  font-weight: 600;
+  color: #7d3c98;
+}
+
+.template-btn .tpl-edit {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  padding: 0.1rem 0.3rem;
+  border-left: 1px solid var(--border);
+  margin-left: 0.2rem;
+}
+
+.template-btn .tpl-edit:hover {
+  color: var(--accent);
+}
+
+.detail-template-item {
+  background: #f0e6f6;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.4rem;
+  border-left: 3px solid #d5b8e8;
+}
+
+.detail-template-item .tpl-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #7d3c98;
+}
+
+.detail-template-item .tpl-info {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 0.15rem;
+}
+
+.detail-template-item .tpl-notes-text {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+/* Customer history in edit modal */
+#customer-history {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+#customer-history > h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+
+/* Template edit button in detail view */
+.detail-template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tpl-edit-detail-btn {
+  background: none;
+  border: 1px solid #d5b8e8;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  padding: 0.15rem 0.4rem;
+  transition: all 0.2s;
+}
+
+.tpl-edit-detail-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Week View */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.week-day-col {
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  min-height: 200px;
+  overflow: hidden;
+}
+
+.week-day-header {
+  padding: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.week-day-header.today {
+  background: var(--accent);
+  color: white;
+}
+
+.week-day-header .week-day-name {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.week-day-header .week-day-num {
+  display: block;
+  font-size: 1.1rem;
+  margin-top: 0.1rem;
+}
+
+.week-day-body {
+  padding: 0.35rem;
+}
+
+.week-apt-card {
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: box-shadow 0.2s;
+}
+
+.week-apt-card:hover {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.week-apt-card .week-apt-time {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.week-apt-card .week-apt-name {
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+.week-apt-card .week-apt-service {
+  color: var(--text-light);
+  font-size: 0.7rem;
+}
+
+/* Month View */
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.month-grid-header {
+  background: var(--primary);
+  color: white;
+  padding: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.month-day-cell {
+  background: var(--card);
+  min-height: 80px;
+  padding: 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.month-day-cell:hover {
+  background: rgba(230, 126, 34, 0.05);
+}
+
+.month-day-cell.other-month {
+  background: var(--bg);
+  color: var(--text-light);
+}
+
+.month-day-cell.today {
+  background: #fef5e7;
+}
+
+.month-day-num {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.month-day-cell.today .month-day-num {
+  background: var(--accent);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-apt-count {
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.month-apt-preview {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+.month-apt-preview div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Year View */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.year-month-card {
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.year-month-header {
+  padding: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.year-month-header:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.year-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  padding: 0.25rem;
+}
+
+.year-month-grid .year-weekday {
+  text-align: center;
+  font-size: 0.6rem;
+  color: var(--text-light);
+  font-weight: 600;
+  padding: 0.15rem 0;
+}
+
+.year-day-cell {
+  text-align: center;
+  font-size: 0.65rem;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  border-radius: 50%;
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.year-day-cell:hover {
+  background: var(--bg);
+}
+
+.year-day-cell.today {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+.year-day-cell.has-appointments {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.year-day-cell.has-appointments::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.year-day-cell.today.has-appointments::after {
+  background: white;
+}
+
+.year-day-cell.other-month {
+  color: var(--border);
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .day-header {
+    flex-wrap: wrap;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .modal-content, .modal-content.modal-wide {
+    max-width: 95%;
+  }
+
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-day-col {
+    min-height: auto;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
