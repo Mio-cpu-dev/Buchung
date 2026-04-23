@@ -55,7 +55,12 @@ helmet (CSP), express-rate-limit (500/15min API, 10/15min login), express.json l
 
 All UI text and API error messages are in German. Keep all user-facing strings in German.
 
+## Deployment
+
+Deployed on Railway. `Procfile` runs `node server.js`. `trust proxy` is set to `1` so secure cookies and rate limiting work correctly behind Railway's reverse proxy. `NODE_ENV=production` enables `secure: true` on session cookies and `upgradeInsecureRequests` in CSP.
+
 ## Environment variables
 
 - `PORT` — server port (default: 3000)
 - `SESSION_SECRET` — session signing key (auto-generated if not set; set explicitly in production)
+- `NODE_ENV` — set to `production` on Railway for secure cookies and CSP upgrades
